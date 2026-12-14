@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 일기장</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header><a href="/diaries">나의 일기장</a></header>
+  <main>
+    <h1><%= heading %></h1>
+    <form class="editor" action="<%= action %>" method="POST">
+      <label>날짜 <input type="date" name="date" value="<%= diary.date %>" required></label>
+      <label>제목 <input type="text" name="title" value="<%= diary.title || '' %>" required></label>
+      <label>내용 <textarea name="content" rows="12" required><%= diary.content || '' %></textarea></label>
+      <button class="button" type="submit">저장하기</button>
+      <a href="/diaries">취소</a>
+    </form>
+  </main>
+</body>
+</html>
